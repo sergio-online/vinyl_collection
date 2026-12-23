@@ -112,7 +112,7 @@
   .meta-row .rule { flex: 1 1 auto; height: 1px; min-width: 24px; background: var(--line-strong); }
 
   /* ---------- stats: plain read-outs, no chrome ---------- */
-  .stats-strip { position: relative; z-index: 1; margin: 16px 0; }
+  .stats-strip { position: relative; z-index: 1; margin: 16px 0; container-type: inline-size; }
   .stats-strip:empty { display: none; }
   .stats-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .stat-item {
@@ -123,30 +123,35 @@
   .stat-item:not(:first-child) { padding-left: 20px; }
   .stat-item:last-child { border-right: none; padding-right: 0; }
   .stat-val {
-    font-family: var(--display); color: var(--orange); font-weight: 700; font-size: 1.9rem;
+    font-family: var(--display); color: var(--orange); font-weight: 700; font-size: min(1.9rem, 7cqw);
     line-height: 1; font-variant-numeric: tabular-nums;
   }
-  .stat-label { font-size: 0.78rem; line-height: 1.2; color: var(--cream-faint); }
+  .stat-label { font-size: min(0.78rem, 2.4cqw); line-height: 1.2; color: var(--cream-faint); }
   @media (max-width: 640px) {
-    .stats-row { grid-template-columns: repeat(4, max-content); justify-content: space-between; }
-    .stat-label { white-space: nowrap; }
-    .stat-item { padding-inline: 8px; }
+    /* the first three columns share the free space, the last one ends flush with the right edge */
+    .stats-row { grid-template-columns: repeat(3, auto) minmax(min-content, max-content); }
+    /* the :not(:first-child) selector has to be repeated here, or the 20px desktop padding
+       outranks this one and pushes the last column off the screen on phones */
+    .stat-item, .stat-item:not(:first-child) { min-width: auto; padding-inline: 8px; }
     .stat-item:first-child { padding-left: 0; }
-    .stat-val { font-size: 1.4rem; }
-    .stat-label { font-size: 0.7rem; }
+    .stat-item:last-child { padding-right: 0; }
+    /* cqw caps keep the four columns inside the row, also with an enlarged system font */
+    .stat-val { font-size: min(1.4rem, 7cqw); }
+    .stat-label { font-size: min(0.7rem, 3.8cqw); }
   }
   @media (max-width: 420px) {
-    .stat-val { font-size: 1.2rem; }
-    .stat-label { font-size: 0.6875rem; }
-    .stat-item { padding-inline: 5px; }
+    .stat-val { font-size: min(1.2rem, 6.5cqw); }
+    .stat-label { font-size: min(0.6875rem, 3.8cqw); }
+    .stat-item, .stat-item:not(:first-child) { padding-inline: 5px; }
     .stat-item:first-child { padding-left: 0; }
+    .stat-item:last-child { padding-right: 0; }
   }
   @media (max-width: 365px) {
     .stats-row { grid-template-columns: repeat(2, auto); justify-content: start; gap: 12px 0; }
-    .stat-item { padding-inline: 0 16px; }
-    .stat-item:not(:first-child) { padding-left: 0; }
-    .stat-item:nth-child(2n) { border-right: none; padding-left: 16px; }
-    .stat-label { font-size: 0.7rem; }
+    .stat-item, .stat-item:not(:first-child) { padding-inline: 0 16px; }
+    .stat-item:nth-child(2n), .stat-item:nth-child(2n):not(:first-child) { border-right: none; padding-left: 16px; }
+    .stat-val { font-size: min(1.2rem, 9cqw); }
+    .stat-label { font-size: min(0.7rem, 5.8cqw); }
   }
 
   .lang-toggle { display: inline-flex; gap: 10px; }
